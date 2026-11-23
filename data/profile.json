@@ -2,12 +2,12 @@
   "name": "Er. Aditya Jare",
   "shortName": "Aditya Jare",
   "title": "AI/ML Developer & Data Science Enthusiast",
-  "tagline": "B.E. graduate in AIML, building & deploying ML, ANN, CNN, RNN, GenAI, and RAG solutions with a core passion for Computer Vision tasks.",
-  "heroBio": "I build and deploy end-to-end Machine Learning, ANN, CNN, RNN, GenAI, and RAG projects, focusing on scalable pipelines and real-world impact. B.E. graduate in AIML with a deep specialization in Computer Vision, currently on my Japanese language journey (JLPT N3).",
+  "tagline": "B.E. graduate in AIML, building & deploying ML, Deep Learning, NLP, GenAI, and RAG solutions across all AI-related fields.",
+  "heroBio": "I build and deploy end-to-end Machine Learning, Deep Learning, NLP, GenAI, and RAG projects, focusing on scalable pipelines and real-world impact. B.E. graduate in AIML with active interests across all AI-related fields, currently on my Japanese language journey (JLPT N3).",
   "avatar": "assets/images/photo_AJ.jpeg",
   "avatarAlt": "Profile photo of Er. Aditya Jare",
   "resumeUrl": "assets/Aditya_Jare_Resume_latest_portfolio.pdf",
-  "status": "B.E. in AIML | Computer Vision Enthusiast",
+  "status": "B.E. in AIML | AI & Data Science Developer",
   "location": "Pune, Maharashtra, India",
   "socials": {
     "github": "https://github.com/AdityaJare",
@@ -18,6 +18,6 @@
   "japanese": {
     "currentLevel": "JLPT N3 Aspirant",
     "targetExam": "JLPT N3 December Exam",
-    "goal": "Computer Vision Specialization & Bilingual Technical Fluency"
+    "goal": "Applied AI Specialization & Bilingual Technical Fluency"
   }
 }

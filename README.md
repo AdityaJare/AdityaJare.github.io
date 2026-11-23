@@ -1,6 +1,6 @@
 # Er. Aditya Jare - Personal AI/ML Portfolio
 
-A modern, responsive, mobile-first personal portfolio website for **Er. Aditya Jare**, a B.E. graduate in AIML actively learning ML, ANN, CNN, RNN, GenAI, and RAG with a deep passion for Computer Vision tasks, and on a Japanese language journey targeting JLPT N3 proficiency.
+A modern, responsive, mobile-first personal portfolio website for **Er. Aditya Jare**, a B.E. graduate in AIML actively building solutions across ML, Deep Learning, NLP, GenAI, RAG, and Computer Vision—passionate across all AI-related fields, and on a Japanese language journey targeting JLPT N3 proficiency.
 
 Deployed directly on **GitHub Pages** (free, zero-build, ultra-fast static HTML5/CSS3/ES6).
 
@@ -11,7 +11,7 @@ Deployed directly on **GitHub Pages** (free, zero-build, ultra-fast static HTML5
 - **Dark & Light Modes**: System preference auto-detection with smooth persistence in `localStorage`.
 - **Data-Driven Architecture**: 100% of projects, certificates, and Japanese curriculum live inside `data/*.json`. Adding a project requires editing only one JSON file.
 - **Interactive Project Drawer / Modal**: Complete case studies including Problem, Dataset, Methodology, Quantitative Results (with exact metrics), My Role, Debugging Insights, Limitations, and Architecture gallery.
-- **Smart Category Filtering**: Instant filtering by `All`, `ML`, `ANN`, `CNN`, `RNN`, `RAG`, and `Web Apps`. Displays a dedicated "Coming Soon" card for RNN and RAG under development.
+- **Smart Category Filtering**: Instant filtering by `All`, `Final Year Project`, `ML`, `ANN`, `CNN`, `NLP`, and `RAG`.
 - **Live Demo Fallback**: Projects without a live demo automatically display a clean `"Demo coming soon"` tag rather than broken links.
 - **Interactive Japanese Section (JLPT N3)**:
   - Daily seeded **Word of the Day** with Japanese audio pronunciation (Web Speech API).
@@ -27,7 +27,7 @@ Deployed directly on **GitHub Pages** (free, zero-build, ultra-fast static HTML5
 ```text
 AJportfolio/
 ├── index.html                 # Hero, About Preview, Featured Projects (6), Skills Overview, Highlights
-├── about.html                 # Bio, Computer Vision roadmap, Education, Technical & Soft Skills
+├── about.html                 # Bio, Full-Spectrum AI Roadmap, Education, Technical & Soft Skills
 ├── projects.html              # All 12 Case Studies with Category Filters & Modal Dialogs
 ├── certificates.html          # Verified Credentials with Category Filters (AI/ML, DL, Cloud, etc.)
 ├── japanese.html              # JLPT N3 Journey, Word of the Day, 3D Flashcards, Study Resources
