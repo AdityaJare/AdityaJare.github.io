@@ -1,55 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Japanese &amp; JLPT N3 Journey | Er. Aditya Jare</title>
-  <meta name="description"
-    content="Explore Aditya Jare's Japanese language learning journey, JLPT N3 preparation targeting December, interactive Word of the Day, and vocabulary flashcards.">
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="css/style.css">
-</head>
+  <meta name="description" content="Explore Aditya Jare's Japanese language learning journey, JLPT N3 preparation targeting December, Bunkasai 2026 Best Project award, and NAT-TEST 4Q &amp; 5Q certifications.">
+  <meta name="author" content="Er. Aditya Jare">
+  <link rel="canonical" href="https://adityajare.github.io/japanese.html">
 
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adityajare.github.io/japanese.html">
+  <meta property="og:title" content="My Japanese &amp; JLPT N3 Journey | Er. Aditya Jare">
+  <meta property="og:description" content="NAT-TEST 4Q &amp; 5Q credentials, Bunkasai 2026 Best Project showcase, and JLPT N3 preparation.">
+  <meta property="og:image" content="https://adityajare.github.io/assets/bunkasai-fest/bunkasai-best-project-award.webp">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="My Japanese &amp; JLPT N3 Journey | Er. Aditya Jare">
+  <meta name="twitter:description" content="NAT-TEST 4Q &amp; 5Q credentials, Bunkasai 2026 Best Project showcase, and JLPT N3 preparation.">
+  <meta name="twitter:image" content="https://adityajare.github.io/assets/bunkasai-fest/bunkasai-best-project-award.webp">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <!-- Fonts (includes Noto Sans JP for Japanese script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@600;700&display=swap">
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('aj_theme_preference');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'light' || (!saved && !prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
 <body>
-  <!-- Header / Navigation -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <header class="site-header" id="site-header">
-    <div class="container nav-container">
-      <a href="index.html" class="brand-link" aria-label="Aditya Jare Home">
-        <div class="brand-logo-badge">AJ</div>
-        <div class="brand-title">
-          <span class="brand-name">Er. Aditya Jare</span>
-          <span class="brand-subtitle">AI/ML &amp; Data Science</span>
-        </div>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="Aditya Jare — Home">
+        <span class="brand__mark" aria-hidden="true">AJ</span>
+        <span class="brand__meta">
+          <span class="brand__name">Er. Aditya Jare</span>
+          <span class="brand__role">AI/ML &amp; Data Science</span>
+        </span>
       </a>
 
-      <nav aria-label="Main Navigation">
+      <nav aria-label="Main navigation">
         <ul class="nav-menu" id="nav-menu">
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="about.html" class="nav-link">About</a></li>
           <li><a href="projects.html" class="nav-link">Projects</a></li>
           <li><a href="certificates.html" class="nav-link">Certificates</a></li>
-          <li><a href="japanese.html" class="nav-link active">My Japanese</a></li>
+          <li><a href="japanese.html" class="nav-link active" aria-current="page">My Japanese</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle theme mode"
-          title="Toggle theme mode">
-          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-            stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Switch theme" title="Switch theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
-          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-            stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>
         </button>
-        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu"
-          aria-expanded="false" aria-controls="nav-menu">
+
+        <button type="button" class="icon-btn hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -59,238 +90,203 @@
   </header>
   <div class="nav-backdrop" id="nav-backdrop"></div>
 
-  <!-- Main Content -->
-  <main class="main-content">
+  <main class="main-content" id="main-content">
     <div class="container">
-
-      <!-- Page Header -->
-      <section class="section" style="padding-top: 1rem; padding-bottom: 2rem;">
-        <div class="section-header">
-          <span class="section-eyebrow">Language &amp; Culture</span>
-          <h1 class="section-title">My Japanese Journey (日本語)</h1>
-          <p class="section-description">
-            Language proficiency complements my technical journey: as a B.E. graduate in AIML with a broad passion for
-            Artificial Intelligence and engineering systems,
-            learning Japanese opens doors to collaborating with Japan's cutting-edge AI and technology ecosystems.
+      <div class="page-section">
+        <div class="page-header page-header--centered">
+          <span class="section__eyebrow">Language &amp; Culture</span>
+          <h1>My Japanese Journey (<span lang="ja">日本語</span>)</h1>
+          <p class="section__lead">
+            Language proficiency complements my technical journey: as a B.E. graduate in AIML with a broad passion for Artificial Intelligence and engineering systems, learning Japanese opens doors to collaborating with Japan's cutting-edge AI and technology ecosystems.
           </p>
         </div>
 
         <!-- Current Level & Goals Banner -->
-        <div class="japanese-banner">
+        <section class="jp-banner" aria-labelledby="jlpt-heading">
           <div>
-            <div style="display: flex; gap: 0.6rem; align-items: center; margin-bottom: 0.75rem;">
-              <span class="badge badge-progress" style="font-size: 0.85rem;">Active Target</span>
-              <span class="badge badge-tag text-mono">JLPT N3 December</span>
+            <div class="jp-banner__badges">
+              <span class="badge badge--progress">Active Target</span>
+              <span class="badge badge--tag">JLPT N3 December</span>
             </div>
-            <h2 style="font-size: 1.6rem; margin-bottom: 0.75rem;">Preparing for JLPT N3 (December Exam)</h2>
-            <p style="font-size: 0.98rem; line-height: 1.7; margin-bottom: 1rem;">
-              <strong>Why I am learning Japanese:</strong> Inspired by Japan's legacy of robotic
-              vision, precision engineering, and optical sensor technologies, I am building bilingual technical fluency
-              to collaborate with Japanese technology companies and engineering teams.
+            <h2 id="jlpt-heading">Preparing for JLPT N3 (December Exam)</h2>
+            <p class="jp-banner__lead">
+              <strong>Why I am learning Japanese:</strong> Inspired by Japan's legacy of robotic vision, precision engineering, and optical sensor technologies, I am building bilingual technical fluency to collaborate with Japanese technology companies and engineering teams.
             </p>
-            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">
-              <strong>Strategic Horizon:</strong> Bridging deep learning architectures with Japanese language
-              proficiency in Japan.
+            <p>
+              <strong>Strategic Horizon:</strong> Bridging deep learning architectures with Japanese language proficiency in Japan.
             </p>
           </div>
 
-          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
-            <div class="jp-stat-badge">
-              <span
-                style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Target
-                Exam Milestone</span>
-              <span style="font-size: 1.15rem; font-weight: 700; color: var(--accent-cyan);">JLPT N3 (December)</span>
+          <div class="jp-stats">
+            <div class="jp-stat">
+              <span class="jp-stat__label">Target Exam Milestone</span>
+              <span class="jp-stat__value jp-stat__value--cyan">JLPT N3 (December)</span>
             </div>
-            <div class="jp-stat-badge">
-              <span
-                style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Certified
-                Credentials</span>
-              <span style="font-size: 1.05rem; font-weight: 700; color: #10b981;">NAT-TEST 5Q &amp; 4Q Passed</span>
+            <div class="jp-stat">
+              <span class="jp-stat__label">Certified Credentials</span>
+              <span class="jp-stat__value jp-stat__value--green">NAT-TEST 5Q &amp; 4Q Passed</span>
             </div>
-            <div class="jp-stat-badge">
-              <span
-                style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Daily
-                Study Habit</span>
-              <span style="font-size: 1.15rem; font-weight: 700; color: var(--accent-indigo);">Kanji Drills + SRS
-                Anki</span>
+            <div class="jp-stat">
+              <span class="jp-stat__label">Daily Study Habit</span>
+              <span class="jp-stat__value jp-stat__value--violet">Kanji Drills + SRS Anki</span>
             </div>
           </div>
-        </div>
+        </section>
 
         <!-- Bunkasai 2026 Grand Winner Showcase -->
-        <section class="bunkasai-showcase-card" aria-labelledby="bunkasai-heading">
-          <div class="bunkasai-header">
-            <div class="bunkasai-award-pill">
-              🏆✨ 1st Place / Best Project #1 — Bunkasai 2026 🥇🇯🇵
+        <section class="bunkasai-card reveal" aria-labelledby="bunkasai-heading">
+          <div class="bunkasai-card__header">
+            <div class="timeline-entry__badges">
+              <span class="badge badge--progress">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                  <path d="M4 22h16" />
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                </svg>
+                1st Place / Best Project #1 &mdash; Bunkasai 2026
+              </span>
+              <span class="badge badge--tag" lang="ja">文化祭 2026</span>
             </div>
-            <h2 id="bunkasai-heading" class="bunkasai-title">
-              WE WON BEST PROJECT AT BUNKASAI 2026!
-            </h2>
+            <h2 id="bunkasai-heading">Best Project Award at Bunkasai 2026</h2>
           </div>
 
-          <div class="bunkasai-meta-bar">
-            <span class="bunkasai-meta-item">
-              <strong>Event:</strong> Bunkasai 2026 Japanese Cultural Festival (1st Edition)
-            </span>
-            <span class="bunkasai-meta-item">
-              <strong>Venue:</strong> Yashwantrao Chavan Kaladalan, Pune
-            </span>
-            <span class="bunkasai-meta-item">
-              <strong>Batches:</strong> Fushimi &amp; Akagi
-            </span>
-            <span class="bunkasai-meta-item">
-              <strong>School:</strong> AtoJ Hirameki Japanese Language Classes
-            </span>
+          <div class="bunkasai-meta">
+            <span><strong>Event:</strong> Bunkasai 2026 Japanese Cultural Festival (1st Edition)</span>
+            <span><strong>Venue:</strong> Yashwantrao Chavan Kaladalan, Pune</span>
+            <span><strong>Batches:</strong> Fushimi &amp; Akagi</span>
+            <span><strong>School:</strong> AtoJ Hirameki Japanese Language Classes</span>
           </div>
 
           <!-- Bunkasai 2026 Auto-Slider -->
-          <div class="bunkasai-slider-wrapper" id="bunkasai-slider"
-            aria-label="Bunkasai 2026 Festival Highlights Slider">
+          <div class="bunkasai-slider-wrapper" id="bunkasai-slider" aria-label="Bunkasai 2026 festival highlights slider" tabindex="0">
             <div class="bunkasai-slider-viewport">
-              <div class="bunkasai-slider-track" id="bunkasai-slides-track">
-                <!-- Populated dynamically from data/japanese.json gallery -->
-              </div>
+              <div class="bunkasai-slider-track" id="bunkasai-slides-track"></div>
             </div>
 
-            <!-- Previous and Next Arrow Buttons -->
-            <button type="button" class="bunkasai-slider-btn bunkasai-slider-prev" id="bunkasai-prev-btn"
-              aria-label="Previous Festival Slide">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <button type="button" class="bunkasai-slider-btn bunkasai-slider-prev" id="bunkasai-prev-btn" aria-label="Previous festival slide">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6" />
               </svg>
             </button>
-            <button type="button" class="bunkasai-slider-btn bunkasai-slider-next" id="bunkasai-next-btn"
-              aria-label="Next Festival Slide">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <button type="button" class="bunkasai-slider-btn bunkasai-slider-next" id="bunkasai-next-btn" aria-label="Next festival slide">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6" />
               </svg>
             </button>
 
-            <!-- Bottom Navigation Bar with Dots and Counter -->
             <div class="bunkasai-slider-bottom-bar">
               <span class="bunkasai-counter-badge" id="bunkasai-slide-counter">1 / 8</span>
-              <div class="bunkasai-slider-dots" id="bunkasai-dots" role="tablist" aria-label="Slide Selection">
-                <!-- Dots populated by JS -->
-              </div>
-              <span class="bunkasai-slider-playpause">
-                <span
-                  style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span>
-                Auto-sliding • Hover to pause
-              </span>
+              <div class="bunkasai-slider-dots" id="bunkasai-dots" role="tablist" aria-label="Slide selection"></div>
+              <span class="bunkasai-slider-playpause">Hover or focus to pause</span>
             </div>
           </div>
 
-          <!-- 4 Cultural Themes Grid -->
+          <!-- 4 Cultural Themes -->
           <div class="bunkasai-themes-grid">
             <div class="bunkasai-theme-card">
-              <span class="bunkasai-theme-icon">🎋</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
               <div>
-                <h4 class="bunkasai-theme-title">Tanabata (七夕)</h4>
+                <h3>Tanabata (<span lang="ja">七夕</span>)</h3>
                 <p class="bunkasai-theme-sub">Hanging our wishes to the stars</p>
               </div>
             </div>
+
             <div class="bunkasai-theme-card">
-              <span class="bunkasai-theme-icon">🎎</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
               <div>
-                <h4 class="bunkasai-theme-title">Daruma (達磨)</h4>
+                <h3>Daruma (<span lang="ja">達磨</span>)</h3>
                 <p class="bunkasai-theme-sub">Setting goals &amp; never giving up</p>
               </div>
             </div>
+
             <div class="bunkasai-theme-card">
-              <span class="bunkasai-theme-icon">🎴</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
               <div>
-                <h4 class="bunkasai-theme-title">Omikuji (おみくじ)</h4>
+                <h3>Omikuji (<span lang="ja">おみくじ</span>)</h3>
                 <p class="bunkasai-theme-sub">Fortune slips, destiny &amp; good luck</p>
               </div>
             </div>
+
             <div class="bunkasai-theme-card">
-              <span class="bunkasai-theme-icon">🐉</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
               <div>
-                <h4 class="bunkasai-theme-title">Juunishi (十二支)</h4>
+                <h3>Juunishi (<span lang="ja">十二支</span>)</h3>
                 <p class="bunkasai-theme-sub">12 zodiac signs &amp; fortune telling</p>
               </div>
             </div>
           </div>
 
-          <!-- Summarized Bunkasai Narrative -->
           <div class="bunkasai-story-body">
             <p>
-              <strong>🏆 1st Place Victory:</strong> Our team brought home <strong>#1 Best Project</strong> at the
-              inaugural <strong>Bunkasai 2026</strong> Japanese Cultural Festival in Pune. Batches
-              <strong>Fushimi</strong> and <strong>Akagi</strong> joined hands to build an interactive cultural showcase
-              celebrating Japanese folklore and traditions.
+              <strong>1st Place Victory:</strong> Our team brought home <strong>#1 Best Project</strong> at the inaugural <strong>Bunkasai 2026</strong> Japanese Cultural Festival in Pune. Batches <strong>Fushimi</strong> and <strong>Akagi</strong> joined hands to build an interactive cultural showcase celebrating Japanese folklore and traditions.
             </p>
             <p>
-              <strong>🎋 Immersive Cultural Booths:</strong> Our centerpiece booth, <em>"Unmei to Negai no
-                Monogatari"</em> (Story of Fate &amp; Wishes), brought traditional festivals to life with authentic
-              Tanabata wish-making, Daruma goal determination ceremonies, hand-drawn Omikuji fortune slips, and Juunishi
-              zodiac lore.
+              <strong>Immersive Cultural Booths:</strong> Our centerpiece booth, <em>"Unmei to Negai no Monogatari"</em> (Story of Fate &amp; Wishes), brought traditional festivals to life with authentic Tanabata wish-making, Daruma goal determination ceremonies, hand-drawn Omikuji fortune slips, and Juunishi zodiac lore.
             </p>
-            <div class="bunkasai-quote-highlight">
-              💬 <em>"One of the most unforgettable milestones for me was conversing live and entirely in Japanese with
-                native Japanese visitors, explaining the historical significance of Tanabata. Putting classroom learning
-                into spontaneous practice in real time was priceless — that is what this language journey is all
-                about!"</em>
-            </div>
-            <p style="font-weight: 700; color: #fbbf24; margin: 0;">
-              Special thanks to AtoJ Hirameki Japanese Language Classes, senseis, and our incredible team — チームワーク最高!!
-              🚀🎌
+            <blockquote class="bunkasai-quote-highlight">
+              "One of the most unforgettable milestones for me was conversing live and entirely in Japanese with native Japanese visitors, explaining the historical significance of Tanabata. Putting classroom learning into spontaneous practice in real time was priceless — that is what this language journey is all about!"
+            </blockquote>
+            <p class="bunkasai-thanks">
+              Special thanks to AtoJ Hirameki Japanese Language Classes, senseis, and our incredible team &mdash; <span lang="ja">チームワーク最高!!</span>
             </p>
           </div>
         </section>
 
-        <!-- Official Japanese Language Certifications Section -->
-        <section class="section" style="padding-top: 2rem; padding-bottom: 2rem;">
-          <div class="section-header" style="margin-bottom: 2rem;">
-            <span class="section-eyebrow">Standardized Proficiency</span>
-            <h2 class="section-title">Official Japanese Language Certifications</h2>
-            <p class="section-description">
-              Standardized Japanese proficiency qualifications verified with official score reports issued by the
-              <em>Japanese Language NAT-TEST Steering Committee (Senmon Kyouiku Publishing Co., Ltd.)</em>.
+        <!-- Official Japanese Language Certifications -->
+        <section class="section reveal" aria-labelledby="nat-heading">
+          <div class="section__header">
+            <span class="section__eyebrow">Standardized Proficiency</span>
+            <h2 id="nat-heading">Official Japanese Language Certifications</h2>
+            <p class="section__lead">
+              Standardized Japanese proficiency qualifications verified with official score reports issued by the <em>Japanese Language NAT-TEST Steering Committee (Senmon Kyouiku Publishing Co., Ltd.)</em>.
             </p>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem;">
-            <!-- NAT-TEST 4Q (N4 Equivalent) Card -->
-            <article class="card cert-card" style="margin-bottom: 0;">
-              <a href="assets/images/NAT-N4.png" target="_blank" rel="noopener noreferrer" class="cert-badge-frame"
-                style="background: #ffffff; padding: 0.35rem;"
-                title="Click to view full NAT-TEST Level 4Q score report">
-                <img src="assets/images/NAT-N4.png" alt="Japanese Language NAT-TEST Level 4Q Score Report"
-                  loading="eager" />
-              </a>
-              <div style="flex-grow: 1; display: flex; flex-direction: column;">
-                <div
-                  style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; gap: 0.5rem; flex-wrap: wrap;">
-                  <span class="badge badge-deployed">Level 4Q (N4 Equivalent)</span>
-                  <span class="cert-date text-mono" style="margin-bottom: 0;">April 15, 2026</span>
+          <div class="grid-2">
+            <!-- NAT-TEST 4Q -->
+            <article class="project-card">
+              <div>
+                <a href="assets/images/NAT-N4.webp" target="_blank" rel="noopener noreferrer" class="nat-card-thumb" title="Click to view full NAT-TEST Level 4Q score report">
+                  <img src="assets/images/NAT-N4.webp" alt="Japanese Language NAT-TEST Level 4Q Score Report" width="1200" height="850" loading="lazy">
+                </a>
+                <div class="project-card__top">
+                  <span class="badge badge--deployed">Level 4Q (N4 Equivalent)</span>
+                  <span class="cert-item__date">April 15, 2026</span>
                 </div>
-                <h3 class="card-title" style="font-size: 1.15rem; margin-bottom: 0.35rem;">
-                  <a href="assets/images/NAT-N4.png" target="_blank" rel="noopener noreferrer"
-                    style="color: inherit; text-decoration: none;">
-                    Japanese Language NAT-TEST (Level 4Q)
-                  </a>
+                <h3 class="project-card__title">
+                  <a href="assets/images/NAT-N4.webp" target="_blank" rel="noopener noreferrer">Japanese Language NAT-TEST (Level 4Q)</a>
                 </h3>
-                <div class="cert-issuer">Japanese Language NAT-TEST Steering Committee</div>
-                <p
-                  style="font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 0.75rem; word-break: break-all;">
-                  ID: 26040048340015 &bull; <strong style="color: #10b981;">合格 PASS (111/180)</strong>
+                <div class="cert-item__issuer">Japanese Language NAT-TEST Steering Committee</div>
+                <p class="cert-item__id nat-card__id">
+                  ID: 26040048340015 &bull; <strong class="nat-pass" lang="ja">合格 PASS (111/180)</strong>
                 </p>
-                <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem;">
-                  <span class="badge badge-tag">Language Knowledge: 71/120</span>
-                  <span class="badge badge-tag">Listening: 40/60</span>
-                  <span class="badge badge-tag">Total: 111/180 (Pass)</span>
+                <div class="project-card__tags">
+                  <span class="badge badge--tag">Language Knowledge: 71/120</span>
+                  <span class="badge badge--tag">Listening: 40/60</span>
+                  <span class="badge badge--tag">Total: 111/180 (Pass)</span>
                 </div>
-                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.6;">
-                  Official Score Report for Aditya Shivdatta Jare. Passed 4Q (N4 equivalent) test with strong scores
-                  across Language Knowledge and Listening comprehension.
+                <p class="project-card__summary">
+                  Official Score Report for Aditya Shivdatta Jare. Passed 4Q (N4 equivalent) test with strong scores across Language Knowledge and Listening comprehension.
                 </p>
               </div>
-              <div
-                style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); flex-wrap: wrap; margin-top: auto;">
-                <a href="assets/images/NAT-N4.png" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-primary btn-sm" style="display: inline-flex; align-items: center; gap: 0.35rem;">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <div class="project-card__footer">
+                <a href="assets/images/NAT-N4.webp" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                     <polyline points="15 3 21 3 21 9" />
                     <line x1="10" y1="14" x2="21" y2="3" />
@@ -300,46 +296,35 @@
               </div>
             </article>
 
-            <!-- NAT-TEST 5Q (N5 Equivalent) Card -->
-            <article class="card cert-card" style="margin-bottom: 0;">
-              <a href="assets/images/NAT-N5.png" target="_blank" rel="noopener noreferrer" class="cert-badge-frame"
-                style="background: #ffffff; padding: 0.35rem;"
-                title="Click to view full NAT-TEST Level 5Q score report">
-                <img src="assets/images/NAT-N5.png" alt="Japanese Language NAT-TEST Level 5Q Score Report"
-                  loading="eager" />
-              </a>
-              <div style="flex-grow: 1; display: flex; flex-direction: column;">
-                <div
-                  style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; gap: 0.5rem; flex-wrap: wrap;">
-                  <span class="badge badge-deployed">Level 5Q (N5 Equivalent)</span>
-                  <span class="cert-date text-mono" style="margin-bottom: 0;">February 26, 2025</span>
+            <!-- NAT-TEST 5Q -->
+            <article class="project-card">
+              <div>
+                <a href="assets/images/NAT-N5.webp" target="_blank" rel="noopener noreferrer" class="nat-card-thumb" title="Click to view full NAT-TEST Level 5Q score report">
+                  <img src="assets/images/NAT-N5.webp" alt="Japanese Language NAT-TEST Level 5Q Score Report" width="1200" height="850" loading="lazy">
+                </a>
+                <div class="project-card__top">
+                  <span class="badge badge--deployed">Level 5Q (N5 Equivalent)</span>
+                  <span class="cert-item__date">February 26, 2025</span>
                 </div>
-                <h3 class="card-title" style="font-size: 1.15rem; margin-bottom: 0.35rem;">
-                  <a href="assets/images/NAT-N5.png" target="_blank" rel="noopener noreferrer"
-                    style="color: inherit; text-decoration: none;">
-                    Japanese Language NAT-TEST (Level 5Q)
-                  </a>
+                <h3 class="project-card__title">
+                  <a href="assets/images/NAT-N5.webp" target="_blank" rel="noopener noreferrer">Japanese Language NAT-TEST (Level 5Q)</a>
                 </h3>
-                <div class="cert-issuer">Japanese Language NAT-TEST Steering Committee</div>
-                <p
-                  style="font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 0.75rem; word-break: break-all;">
-                  ID: 25020048150102 &bull; <strong style="color: #10b981;">合格 PASS (82/180)</strong>
+                <div class="cert-item__issuer">Japanese Language NAT-TEST Steering Committee</div>
+                <p class="cert-item__id nat-card__id">
+                  ID: 25020048150102 &bull; <strong class="nat-pass" lang="ja">合格 PASS (82/180)</strong>
                 </p>
-                <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem;">
-                  <span class="badge badge-tag">Language Knowledge: 57/120</span>
-                  <span class="badge badge-tag">Listening: 25/60</span>
-                  <span class="badge badge-tag">Total: 82/180 (Pass)</span>
+                <div class="project-card__tags">
+                  <span class="badge badge--tag">Language Knowledge: 57/120</span>
+                  <span class="badge badge--tag">Listening: 25/60</span>
+                  <span class="badge badge--tag">Total: 82/180 (Pass)</span>
                 </div>
-                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.6;">
-                  Official Score Report for Aditya Shivdatta Jare. Passed 5Q (N5 equivalent) test conducted February
-                  2025 with 100% on Grammar Form evaluation.
+                <p class="project-card__summary">
+                  Official Score Report for Aditya Shivdatta Jare. Passed 5Q (N5 equivalent) test conducted February 2025 with 100% on Grammar Form evaluation.
                 </p>
               </div>
-              <div
-                style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); flex-wrap: wrap; margin-top: auto;">
-                <a href="assets/images/NAT-N5.png" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-primary btn-sm" style="display: inline-flex; align-items: center; gap: 0.35rem;">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <div class="project-card__footer">
+                <a href="assets/images/NAT-N5.webp" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                     <polyline points="15 3 21 3 21 9" />
                     <line x1="10" y1="14" x2="21" y2="3" />
@@ -351,101 +336,97 @@
           </div>
         </section>
 
-        <!-- Lightbox Modal for Photo Enlargement -->
-        <div class="jp-lightbox-backdrop" id="jp-lightbox" role="dialog" aria-modal="true"
-          aria-label="Bunkasai Photo Preview">
+        <!-- Lightbox Modal -->
+        <div class="jp-lightbox-backdrop" id="jp-lightbox" role="dialog" aria-modal="true" aria-labelledby="jp-lightbox-title" aria-hidden="true">
           <div class="jp-lightbox-content">
             <div class="jp-lightbox-img-wrap">
-              <img id="jp-lightbox-img" src="" alt="Enlarged festival photo" />
+              <img id="jp-lightbox-img" src="" alt="Enlarged festival photo">
             </div>
             <div class="jp-lightbox-caption">
               <div>
-                <h4 id="jp-lightbox-title"
-                  style="margin-bottom: 0.25rem; font-size: 1.1rem; color: var(--text-primary);"></h4>
-                <p id="jp-lightbox-desc" style="font-size: 0.86rem; color: var(--text-secondary); margin: 0;"></p>
+                <h3 id="jp-lightbox-title"></h3>
+                <p id="jp-lightbox-desc"></p>
               </div>
-              <button type="button" class="modal-close-btn" id="jp-lightbox-close"
-                aria-label="Close enlarged photo">✕</button>
+              <button type="button" class="modal-close-btn" id="jp-lightbox-close" aria-label="Close enlarged photo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
             </div>
           </div>
         </div>
-
-      </section>
-
+      </div>
     </div>
   </main>
 
-  <!-- Global Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="site-footer">
     <div class="container">
-      <div class="footer-top">
+      <div class="footer-grid">
         <div>
-          <div class="brand-link" style="margin-bottom: 0.5rem;">
-            <div class="brand-logo-badge">AJ</div>
-            <span class="brand-name">Er. Aditya Jare</span>
-          </div>
-          <p class="footer-brand-desc">
-            AI/ML Developer &amp; B.E. graduate in AIML, building solutions across ML, Deep Learning, NLP, GenAI,
-            RAG, and Computer Vision. Currently on my Japanese language journey (JLPT N3).
+          <a href="index.html" class="brand">
+            <span class="brand__mark" aria-hidden="true">AJ</span>
+            <span class="brand__name">Er. Aditya Jare</span>
+          </a>
+          <p class="footer-bio">
+            AI/ML Developer &amp; B.E. graduate in AIML, building solutions across ML, Deep Learning, NLP, GenAI, RAG, and Computer Vision. Currently on my Japanese language journey (JLPT N3).
           </p>
         </div>
 
         <div>
-          <h4 class="footer-nav-title">Navigation</h4>
-          <ul class="footer-links-list">
-            <li><a href="index.html" class="footer-link">Home</a></li>
-            <li><a href="about.html" class="footer-link">About Aditya</a></li>
-            <li><a href="projects.html" class="footer-link">Projects &amp; Models</a></li>
-            <li><a href="certificates.html" class="footer-link">Certificates</a></li>
-            <li><a href="japanese.html" class="footer-link">My Japanese (JLPT N3)</a></li>
-            <li><a href="contact.html" class="footer-link">Contact</a></li>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Aditya</a></li>
+            <li><a href="projects.html">Projects &amp; Models</a></li>
+            <li><a href="certificates.html">Certificates</a></li>
+            <li><a href="japanese.html">My Japanese (JLPT N3)</a></li>
+            <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-nav-title">Connect &amp; Socials</h4>
+          <h2 class="footer-heading">Connect &amp; Socials</h2>
           <div class="footer-socials">
-            <a href="https://github.com/AdityaJare" target="_blank" rel="noopener noreferrer" class="footer-social-btn"
-              aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-              </svg></a>
-            <a href="https://www.linkedin.com/in/aditya-jare-73b071218/" target="_blank" rel="noopener noreferrer"
-              class="footer-social-btn" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24"
-                fill="currentColor">
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg></a>
-
-            <a href="https://wa.me/919579635665" target="_blank" rel="noopener noreferrer" class="footer-social-btn"
-              aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-              </svg></a>
-            <a href="mailto:adityajare2004@gmail.com" class="footer-social-btn" aria-label="Gmail"><svg width="20"
-                height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
-              </svg></a>
+            <a href="https://github.com/AdityaJare" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/aditya-jare-73b071218/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/919579635665" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+              </svg>
+            </a>
+            <a href="mailto:adityajare2004@gmail.com" class="footer-social-btn" aria-label="Gmail">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; <span id="footer-year">2026</span> Er. Aditya Jare. All rights reserved.</div>
-        <div>Last updated: <span id="footer-last-updated" class="text-mono">October 2026</span></div>
+        <span>&copy; <span id="footer-year">2026</span> Er. Aditya Jare. All rights reserved.</span>
+        <span class="text-mono">Last updated: December 2026</span>
       </div>
     </div>
   </footer>
 
-  <button type="button" class="back-to-top-btn" id="back-to-top-btn" aria-label="Back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+  <button type="button" class="back-to-top-btn" id="back-to-top-btn" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="18 15 12 9 6 15" />
     </svg>
   </button>
 
-  <script src="js/main.js"></script>
-  <script src="js/japanese.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/japanese.js" defer></script>
 </body>
-
 </html>

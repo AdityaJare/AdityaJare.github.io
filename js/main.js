@@ -1,32 +1,28 @@
 /**
- * Aditya Jare Portfolio - Core JavaScript (main.js)
- * Zero-dependency, lightweight, accessible navigation, theme switching & UX
+ * Core navigation, theme switching, scroll reveal, and footer year.
  */
-
 (function () {
   'use strict';
 
-  // --- 1. Theme Management (Dark / Light) ---
   const THEME_STORAGE_KEY = 'aj_theme_preference';
 
   function initTheme() {
     const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initialTheme = savedTheme || (systemDark ? 'dark' : 'light');
 
     applyTheme(initialTheme);
 
     const toggleBtn = document.getElementById('theme-toggle-btn');
     if (toggleBtn) {
       toggleBtn.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-        const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
-        applyTheme(nextTheme);
-        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        const next = current === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        localStorage.setItem(THEME_STORAGE_KEY, next);
       });
     }
 
-    // Listen for system theme changes if user hasn't explicitly set one
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
       if (!localStorage.getItem(THEME_STORAGE_KEY)) {
         applyTheme(e.matches ? 'dark' : 'light');
@@ -43,12 +39,12 @@
 
     const toggleBtn = document.getElementById('theme-toggle-btn');
     if (toggleBtn) {
-      toggleBtn.setAttribute('aria-label', `Switch to ${theme === 'light' ? 'dark' : 'light'} theme`);
-      toggleBtn.setAttribute('title', `Switch to ${theme === 'light' ? 'dark' : 'light'} theme`);
+      const label = `Switch to ${theme === 'light' ? 'dark' : 'light'} theme`;
+      toggleBtn.setAttribute('aria-label', label);
+      toggleBtn.setAttribute('title', label);
     }
   }
 
-  // --- 2. Mobile Hamburger Navigation ---
   function initMobileNav() {
     const hamburgerBtn = document.getElementById('hamburger-btn');
     const navMenu = document.getElementById('nav-menu');
@@ -61,6 +57,8 @@
       navMenu.classList.add('open');
       if (navBackdrop) navBackdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
+      const firstLink = navMenu.querySelector('.nav-link');
+      if (firstLink) firstLink.focus();
     }
 
     function closeNav() {
@@ -83,7 +81,6 @@
       navBackdrop.addEventListener('click', closeNav);
     }
 
-    // Close mobile nav on escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && navMenu.classList.contains('open')) {
         closeNav();
@@ -91,35 +88,19 @@
       }
     });
 
-    // Close when clicking any nav link
     navMenu.querySelectorAll('.nav-link').forEach((link) => {
       link.addEventListener('click', closeNav);
     });
   }
 
-  // --- 3. Sticky Header Scroll Indicator & Back to Top ---
   function initScrollTracking() {
     const header = document.querySelector('.site-header');
     const backToTopBtn = document.getElementById('back-to-top-btn');
 
     function onScroll() {
-      const scrollY = window.scrollY || window.pageYOffset;
-
-      if (header) {
-        if (scrollY > 30) {
-          header.classList.add('scrolled');
-        } else {
-          header.classList.remove('scrolled');
-        }
-      }
-
-      if (backToTopBtn) {
-        if (scrollY > 400) {
-          backToTopBtn.classList.add('visible');
-        } else {
-          backToTopBtn.classList.remove('visible');
-        }
-      }
+      const y = window.scrollY || window.pageYOffset;
+      if (header) header.classList.toggle('scrolled', y > 24);
+      if (backToTopBtn) backToTopBtn.classList.toggle('visible', y > 400);
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -127,57 +108,70 @@
 
     if (backToTopBtn) {
       backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth'
-        });
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
       });
     }
   }
 
-  // --- 4. Active Nav Highlighting ---
   function initActiveNav() {
     const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    navLinks.forEach((link) => {
+    document.querySelectorAll('.nav-link').forEach((link) => {
       const href = link.getAttribute('href');
       if (!href) return;
-      const targetPage = href.split('/').pop() || 'index.html';
+      const target = href.split('/').pop() || 'index.html';
+      const isMatch =
+        (currentPath === '' && target === 'index.html') ||
+        currentPath === target ||
+        (currentPath === '/' && target === 'index.html');
 
-      if (
-        (currentPath === '' && targetPage === 'index.html') ||
-        currentPath === targetPage ||
-        (currentPath === '/' && targetPage === 'index.html')
-      ) {
-        link.classList.add('active');
+      link.classList.toggle('active', isMatch);
+      if (isMatch) {
         link.setAttribute('aria-current', 'page');
       } else {
-        link.classList.remove('active');
         link.removeAttribute('aria-current');
       }
     });
   }
 
-  // --- 5. Dynamic Footer Date & Profile Data ---
-  function initFooterDate() {
-    const lastUpdatedElem = document.getElementById('footer-last-updated');
-    if (lastUpdatedElem) {
-      const options = { year: 'numeric', month: 'long', day: 'numeric' };
-      lastUpdatedElem.textContent = new Date().toLocaleDateString('en-US', options);
+  function initScrollReveal() {
+    const items = document.querySelectorAll('.reveal');
+    if (items.length === 0) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('is-visible'));
+      return;
     }
-    const currentYearElem = document.getElementById('footer-year');
-    if (currentYearElem) {
-      currentYearElem.textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    items.forEach((el) => observer.observe(el));
+  }
+
+  function initFooterYear() {
+    const yearElem = document.getElementById('footer-year');
+    if (yearElem) {
+      yearElem.textContent = String(new Date().getFullYear());
     }
   }
 
-  // DOM Content Loaded Handler
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initMobileNav();
     initScrollTracking();
     initActiveNav();
-    initFooterDate();
+    initScrollReveal();
+    initFooterYear();
   });
 })();

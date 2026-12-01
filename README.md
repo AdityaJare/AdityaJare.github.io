@@ -1,107 +1,56 @@
-# Er. Aditya Jare - Personal AI/ML Portfolio
+# Er. Aditya Jare — Personal AI/ML Portfolio
 
-A modern, responsive, mobile-first personal portfolio website for **Er. Aditya Jare**, a B.E. graduate in AIML actively building solutions across ML, Deep Learning, NLP, GenAI, RAG, and Computer Vision—passionate across all AI-related fields, and on a Japanese language journey targeting JLPT N3 proficiency.
+Static portfolio website for **Er. Aditya Jare** (B.E. in AIML), built with semantic HTML5, modular CSS custom properties, and lightweight vanilla JavaScript—hosted on GitHub Pages at [adityajare.github.io](https://adityajare.github.io/).
 
-Deployed directly on **GitHub Pages** (free, zero-build, ultra-fast static HTML5/CSS3/ES6).
-
----
-
-## 🚀 Key Features
-
-- **Dark & Light Modes**: System preference auto-detection with smooth persistence in `localStorage`.
-- **Data-Driven Architecture**: 100% of projects, certificates, and Japanese curriculum live inside `data/*.json`. Adding a project requires editing only one JSON file.
-- **Interactive Project Drawer / Modal**: Complete case studies including Problem, Dataset, Methodology, Quantitative Results (with exact metrics), My Role, Debugging Insights, Limitations, and Architecture gallery.
-- **Smart Category Filtering**: Instant filtering by `All`, `Final Year Project`, `ML`, `ANN`, `CNN`, `NLP`, and `RAG`.
-- **Live Demo Fallback**: Projects without a live demo automatically display a clean `"Demo coming soon"` tag rather than broken links.
-- **Interactive Japanese Section (JLPT N3)**:
-  - Daily seeded **Word of the Day** with Japanese audio pronunciation (Web Speech API).
-  - 3D interactive **vocabulary flashcards** with flip triggers (mouse click or keyboard `Enter`).
-  - Comprehensive 9-dimension competency progress matrix.
-- **Direct Contact Form**: Client-side validated direct mailto message composer and direct links (Gmail, WhatsApp, LinkedIn, GitHub).
-- **Accessibility & Performance**: Keyboard `:focus-visible` styling, ARIA roles, `prefers-reduced-motion` compliance, semantic HTML5, and custom SVG favicon.
-
----
-
-## 📁 File Structure
+## Structure
 
 ```text
 AJportfolio/
-├── index.html                 # Hero, About Preview, Featured Projects (6), Skills Overview, Highlights
-├── about.html                 # Bio, Full-Spectrum AI Roadmap, Education, Technical & Soft Skills
-├── projects.html              # All 12 Case Studies with Category Filters & Modal Dialogs
-├── certificates.html          # Verified Credentials with Category Filters (AI/ML, DL, Cloud, etc.)
-├── japanese.html              # JLPT N3 Journey, Word of the Day, 3D Flashcards, Study Resources
-├── contact.html               # Direct Contact Form, Direct Channels (Gmail, WhatsApp, LinkedIn, GitHub, Location)
-├── 404.html                   # Clean fallback error page for GitHub Pages
-├── .nojekyll                  # GitHub Pages flag to disable Jekyll
+├── index.html            # Home: hero, asymmetric about summary, flagship + 4 curated projects, 2x2 skills matrix
+├── about.html            # Bio, AI disciplines (NLP, RAG, CV, ML), education, skills, IJIRT publication, interests
+├── projects.html         # JURI-AI flagship showcase carousel + filterable grid of all 12 case studies
+├── certificates.html     # 18 verified credentials grouped by category with verification links
+├── japanese.html         # JLPT N3 preparation, Bunkasai 2026 showcase + lightbox, NAT-TEST 4Q & 5Q reports
+├── contact.html          # Direct channels (email + copy button, WhatsApp, LinkedIn, GitHub) & mailto form
+├── 404.html              # Fallback error page
+├── robots.txt            # Crawler directives
+├── sitemap.xml           # Sitemap for public pages
 ├── css/
-│   └── style.css              # Vanilla CSS Design System, Responsive Grids, Themes, Micro-animations
+│   ├── tokens.css        # Design tokens for dark (#0a0f1e) and light (#f6f8fb) themes, 4/8px spacing scale
+│   ├── base.css          # Reset, skip link, focus states, typography scale, scroll reveal
+│   ├── layout.css        # Container, sticky header, accessible mobile drawer, footer
+│   └── components.css    # Buttons, badges, cards, carousels, modals, forms, grouped certificate list
 ├── js/
-│   ├── main.js                # Theme toggle, Mobile hamburger, Sticky nav, Back-to-top, Dynamic year
-│   ├── projects.js            # Projects engine, Category filters, Coming soon state, Modal dialogs
-│   ├── certificates.js        # Certificates engine & Category filters
-│   ├── japanese.js            # JLPT N3 tracker, Word of the Day audio, 3D Flashcard flip
-│   └── contact.js             # Form validation, Direct message mailto composer, Clipboard helpers
+│   ├── main.js           # Theme toggle, mobile nav, scroll tracking, scroll reveal, footer copyright year
+│   ├── projects.js       # Loads data/projects.json, renders Home & Projects grids, filters, FYP slider, modal
+│   ├── certificates.js   # Loads data/certificates.json, groups by category, handles filters
+│   ├── japanese.js       # Loads data/japanese.json, powers Bunkasai slider & photo lightbox
+│   └── contact.js        # Form validation, mailto link builder, clipboard copy
 ├── data/
-│   ├── profile.json           # Profile metadata and social links
-│   ├── projects.json          # All 12 projects + schema for new additions
-│   ├── certificates.json      # Certificate credentials schema & placeholders
-│   └── japanese.json          # JLPT N3 skills, vocabulary list, and study resources
+│   ├── profile.json      # Profile metadata and social links
+│   ├── projects.json     # 12 projects with problem, dataset, methodology, metrics, and links
+│   ├── certificates.json # 18 verified credentials across DL, AI/ML, Cloud, Linux, Japanese
+│   └── japanese.json     # Bunkasai 2026 gallery metadata and JLPT N3 data
 └── assets/
-    └── images/
-        ├── favicon.svg        # Custom AI / Neural aperture favicon
-        ├── profile-placeholder.svg # High-tech CV bounding box portrait placeholder
-        ├── cert-placeholder.svg    # Official credential badge illustration
-        ├── japanese-placeholder-1.svg # Kanji stroke practice notes illustration
-        ├── japanese-placeholder-2.svg # Grammar flowchart illustration
-        └── japanese-placeholder-3.svg # Research & cultural immersion illustration
+    ├── Aditya_Jare_Resume_latest_portfolio.pdf
+    ├── Juri-ai/          # Optimized WebP screenshots for JURI-AI
+    ├── bunkasai-fest/    # Optimized WebP festival photos
+    └── images/           # Cropped WebP profile photo, project screenshots, NAT-TEST reports, SVG badges
 ```
 
----
+## Editing Content
 
-## 🛠️ How to Customize Your Content
+- **Projects:** Edit `data/projects.json` to add, update, or tag projects (`Final Year Project`, `ML`, `ANN`, `CNN`, `NLP`, `RAG`). Prefer `.webp` images and set `"hasDemo": false` when only a notebook exists.
+- **Certificates:** Edit `data/certificates.json` (`Deep Learning`, `AI/ML`, `Cloud`, `Linux`, `Japanese`).
+- **Japanese Gallery:** Update `gallery` entries in `data/japanese.json`.
+- **Theme & Colors:** All colors, spacing, shadows, and typography live in `css/tokens.css`.
 
-### 1. Update Profile & Social Links
-Open `data/profile.json` and update the placeholders:
-- `"resumeUrl"`: Put the path or link to your resume PDF (e.g. `assets/Aditya_Jare_Resume.pdf`).
-- `"socials"`: Replace `[Add your LinkedIn URL]`, `[Add your Gmail address]`, etc.
+## Local Preview
 
-### 2. Adding a New Project
-Open `data/projects.json` and append a new JSON object:
-```json
-{
-  "id": "my-new-cv-project",
-  "title": "Object Detection with YOLOv9",
-  "categoryTags": ["CNN", "PyTorch"],
-  "summary": "Real-time road obstacle detection on edge hardware.",
-  "featured": true,
-  "status": "In progress",
-  "problem": "...",
-  "dataset": "...",
-  "methodology": "...",
-  "technologies": ["PyTorch", "OpenCV", "YOLOv9"],
-  "keyResults": "mAP@0.5 of 82.4% at 45 FPS on RTX 4060.",
-  "role": "Computer Vision Developer",
-  "challengesLearnings": "...",
-  "limitations": "...",
-  "liveDemoUrl": null,
-  "hasDemo": false,
-  "githubUrl": "https://github.com/AdityaJare/...",
-  "gallery": []
-}
+Because the site fetches JSON files from `data/`, run a local static server instead of opening HTML via `file://`:
+
+```powershell
+python -m http.server 3000
 ```
-The Projects page and filter buttons will immediately recognize and render it.
 
-### 3. Adding Your Certificates
-Open `data/certificates.json` and replace the `[Add your certificates]` entries with your genuine certificates, issuer names, verification URLs, and credential IDs.
-
----
-
-## 🌐 Free Hosting on GitHub Pages
-
-1. Push this folder to your GitHub repository (e.g., `https://github.com/AdityaJare/AdityaJare.github.io` or `https://github.com/AdityaJare/AJportfolio`).
-2. In GitHub, go to your repository's **Settings** tab.
-3. In the left sidebar, click **Pages**.
-4. Under **Build and deployment > Source**, select **Deploy from a branch**.
-5. Set the branch to `main` (or `master`) and folder to `/ (root)`.
-6. Click **Save**. Within 1–2 minutes, your website will be live at `https://adityajare.github.io/` or `https://adityajare.github.io/AJportfolio/`!
+Then visit `http://localhost:3000`.

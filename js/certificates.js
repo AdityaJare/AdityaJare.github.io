@@ -1,12 +1,11 @@
 /**
- * Aditya Jare Portfolio - Certificates Engine (certificates.js)
- * Loads certificates.json, supports category filters (AI/ML, Deep Learning, Data Science, Cloud, Programming, Japanese),
- * and handles credential verification placeholders.
+ * Certificates engine: loads data/certificates.json, groups credentials by track,
+ * and powers category filtering.
  */
-
 (function () {
   'use strict';
 
+  const CATEGORY_ORDER = ['Deep Learning', 'AI/ML', 'Cloud', 'Linux', 'Japanese'];
   let allCertificates = [];
   let currentFilter = 'All';
 
@@ -26,7 +25,7 @@
       console.error('Error loading certificates data:', error);
       container.innerHTML = `
         <div class="empty-state-card">
-          <p style="color: var(--accent-rose); font-weight: 600;">Unable to load certificates.</p>
+          <p><strong>Unable to load certificates.</strong></p>
         </div>
       `;
     }
@@ -36,8 +35,12 @@
     const filterButtons = document.querySelectorAll('.cert-filter-btn');
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('active'));
+        filterButtons.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         currentFilter = btn.getAttribute('data-filter') || 'All';
         renderCertificates(currentFilter);
       });
@@ -48,70 +51,89 @@
     const container = document.getElementById('certificates-grid');
     if (!container) return;
 
-    let filtered = allCertificates;
-    if (filter !== 'All') {
-      filtered = allCertificates.filter((c) => c.category === filter);
-    }
+    const filtered = filter === 'All'
+      ? allCertificates
+      : allCertificates.filter((c) => c.category === filter);
 
     if (filtered.length === 0) {
       container.innerHTML = `
         <div class="empty-state-card">
-          <span class="badge badge-tag" style="margin-bottom: 0.75rem;">Status: Empty Category</span>
           <h3>No certificates in "${escapeHtml(filter)}"</h3>
-          <p style="color: var(--text-muted); max-width: 480px; margin: 0.5rem auto;">
-            Certificates in this specialization will appear here as soon as you add entries into <code>data/certificates.json</code>.
-          </p>
+          <p>Add entries in <code>data/certificates.json</code> to display credentials here.</p>
         </div>
       `;
       return;
     }
 
-    container.innerHTML = filtered.map((cert) => createCertCardHTML(cert)).join('');
+    if (filter === 'All') {
+      const groupsHTML = CATEGORY_ORDER.map((cat) => {
+        const items = filtered.filter((c) => c.category === cat);
+        if (items.length === 0) return '';
+        return `
+          <section class="cert-group" aria-label="${escapeHtml(cat)} credentials">
+            <div class="cert-group__header">
+              <h2>${escapeHtml(cat)}</h2>
+              <span class="cert-group__count">${items.length} credential${items.length > 1 ? 's' : ''}</span>
+            </div>
+            <div class="cert-list">
+              ${items.map(createCertItemHTML).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+      container.innerHTML = groupsHTML;
+    } else {
+      container.innerHTML = `
+        <div class="cert-list">
+          ${filtered.map(createCertItemHTML).join('')}
+        </div>
+      `;
+    }
   }
 
-  function createCertCardHTML(cert) {
+  function createCertItemHTML(cert) {
     const skillsHTML = (cert.skillsCovered || [])
-      .map((s) => `<span class="badge badge-tag">${escapeHtml(s)}</span>`)
+      .map((s) => `<span class="badge badge--tag">${escapeHtml(s)}</span>`)
       .join(' ');
 
     const verifyUrl = cert.verificationUrl || '#';
-    const relatedProjectLink = (cert.relatedProjectId)
-      ? `<a href="projects.html" class="btn btn-secondary btn-sm" title="View associated research project">Related Project</a>`
+    const relatedLink = cert.relatedProjectId
+      ? `<a href="projects.html" class="btn btn--secondary btn--sm">Related Project</a>`
       : '';
 
-    const isWhiteBg = cert.category === 'Japanese' || (cert.image && cert.image.includes('NAT'));
-    const frameStyle = isWhiteBg ? ' style="background: #ffffff; padding: 0.35rem;"' : '';
+    const isPaperScan = cert.category === 'Japanese' || (cert.image && cert.image.includes('NAT'));
+    const thumbClass = isPaperScan ? 'cert-item__thumb cert-item__thumb--paper' : 'cert-item__thumb';
 
     return `
-      <article class="card cert-card">
-        <a href="${escapeHtml(verifyUrl)}" target="_blank" rel="noopener noreferrer" class="cert-badge-frame"${frameStyle} title="Click to verify ${escapeHtml(cert.title)}">
-          <img src="${escapeHtml(cert.image || 'assets/images/cert-placeholder.svg')}" alt="Badge for ${escapeHtml(cert.title)}" loading="lazy" />
+      <article class="cert-item">
+        <a href="${escapeHtml(verifyUrl)}" target="_blank" rel="noopener noreferrer" class="${thumbClass}" title="Verify ${escapeHtml(cert.title)}">
+          <img src="${escapeHtml(cert.image || 'assets/images/cert-placeholder.svg')}" alt="${escapeHtml(cert.title)} badge" width="96" height="72" loading="lazy">
         </a>
-        <div style="flex-grow: 1; display: flex; flex-direction: column;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; gap: 0.5rem; flex-wrap: wrap;">
-            <span class="badge badge-progress">${escapeHtml(cert.category)}</span>
-            <span class="cert-date text-mono" style="margin-bottom: 0;">${escapeHtml(cert.issueDate)}</span>
+        <div class="cert-item__body">
+          <div class="cert-item__top">
+            <span class="badge badge--progress">${escapeHtml(cert.category)}</span>
+            <span class="cert-item__date">${escapeHtml(cert.issueDate)}</span>
           </div>
-          <h3 class="card-title" style="font-size: 1.15rem; margin-bottom: 0.35rem;">
-            <a href="${escapeHtml(verifyUrl)}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">
-              ${escapeHtml(cert.title)}
-            </a>
+          <h3 class="cert-item__title">
+            <a href="${escapeHtml(verifyUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cert.title)}</a>
           </h3>
-          <div class="cert-issuer">${escapeHtml(cert.issuer)}</div>
-          <p style="font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 0.75rem; word-break: break-all;">
+          <div class="cert-item__issuer">${escapeHtml(cert.issuer)}</div>
+          <div class="cert-item__id">
             ${cert.credentialId ? `ID: ${escapeHtml(cert.credentialId)}` : 'Verified Credential'}
-          </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem;">
-            ${skillsHTML}
           </div>
-          ${cert.notes ? `<p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">${escapeHtml(cert.notes)}</p>` : ''}
-        </div>
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); flex-wrap: wrap; margin-top: auto;">
-          <a href="${escapeHtml(verifyUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 0.35rem;">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Verify Credential
-          </a>
-          ${relatedProjectLink}
+          <div class="cert-item__skills">${skillsHTML}</div>
+          ${cert.notes ? `<p class="cert-item__notes">${escapeHtml(cert.notes)}</p>` : ''}
+          <div class="cert-item__actions">
+            <a href="${escapeHtml(verifyUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              Verify Credential
+            </a>
+            ${relatedLink}
+          </div>
         </div>
       </article>
     `;

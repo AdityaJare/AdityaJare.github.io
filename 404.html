@@ -5,22 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 - Page Not Found | Er. Aditya Jare</title>
   <meta name="description" content="The page you are looking for was moved or does not exist. Return to Er. Aditya Jare's portfolio home.">
+  <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&display=swap">
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('aj_theme_preference');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'light' || (!saved && !prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
-  <!-- Header / Navigation -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <header class="site-header" id="site-header">
-    <div class="container nav-container">
-      <a href="index.html" class="brand-link" aria-label="Aditya Jare Home">
-        <div class="brand-logo-badge">AJ</div>
-        <div class="brand-title">
-          <span class="brand-name">Er. Aditya Jare</span>
-          <span class="brand-subtitle">AI/ML &amp; Data Science</span>
-        </div>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="Aditya Jare — Home">
+        <span class="brand__mark" aria-hidden="true">AJ</span>
+        <span class="brand__meta">
+          <span class="brand__name">Er. Aditya Jare</span>
+          <span class="brand__role">AI/ML &amp; Data Science</span>
+        </span>
       </a>
 
-      <nav aria-label="Main Navigation">
+      <nav aria-label="Main navigation">
         <ul class="nav-menu" id="nav-menu">
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="about.html" class="nav-link">About</a></li>
@@ -32,15 +55,17 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle theme mode" title="Toggle theme mode">
-          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Switch theme" title="Switch theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
-          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>
         </button>
-        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+
+        <button type="button" class="icon-btn hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -50,34 +75,32 @@
   </header>
   <div class="nav-backdrop" id="nav-backdrop"></div>
 
-  <!-- Main Content -->
-  <main class="main-content">
-    <div class="container" style="display: flex; align-items: center; justify-content: center; min-height: 60vh;">
-      <div class="card" style="max-width: 580px; text-align: center; padding: 3rem 2rem;">
-        <span class="badge badge-progress text-mono" style="margin-bottom: 1rem; font-size: 0.9rem;">HTTP 404 • Lost in Latent Space</span>
-        <h1 style="font-size: 4rem; font-weight: 800; line-height: 1; margin-bottom: 0.5rem;" class="gradient-text">404</h1>
-        <h2 style="font-size: 1.4rem; margin-bottom: 1rem;">Coordinate Out of Range</h2>
-        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
-          The route you are attempting to visit could not be resolved by our model. It might have been relocated, retrained, or deleted.
+  <main class="main-content" id="main-content">
+    <div class="container error-shell">
+      <section class="panel error-card" aria-labelledby="error-heading">
+        <span class="badge badge--progress text-mono">HTTP 404</span>
+        <div class="error-code">404</div>
+        <h1 id="error-heading">Page not found</h1>
+        <p>
+          The page you are looking for might have been moved or does not exist.
         </p>
-        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-          <a href="index.html" class="btn btn-primary">Return to Homepage</a>
-          <a href="projects.html" class="btn btn-secondary">Explore Projects</a>
+        <div class="error-actions">
+          <a href="index.html" class="btn btn--primary">Return to Homepage</a>
+          <a href="projects.html" class="btn btn--secondary">Explore Projects</a>
         </div>
-      </div>
+      </section>
     </div>
   </main>
 
-  <!-- Global Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="border: none; padding-top: 0;">
-        <div>&copy; <span id="footer-year">2026</span> Er. Aditya Jare. All rights reserved.</div>
-        <div><a href="index.html">Back to Home</a></div>
+      <div class="footer-bottom footer-bottom--minimal">
+        <span>&copy; <span id="footer-year">2026</span> Er. Aditya Jare. All rights reserved.</span>
+        <a href="index.html">Back to Home</a>
       </div>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

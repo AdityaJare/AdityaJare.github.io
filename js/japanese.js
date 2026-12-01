@@ -1,8 +1,6 @@
 /**
- * Aditya Jare Portfolio - Japanese Page Engine (japanese.js)
- * Powers Bunkasai 2026 Auto-Slider, Cultural Photo Gallery, and Full-Screen Lightbox.
+ * Japanese page engine: Bunkasai 2026 gallery slider and accessible photo lightbox.
  */
-
 (function () {
   'use strict';
 
@@ -10,6 +8,9 @@
   let currentSlideIndex = 0;
   let autoSlideTimer = null;
   let isHovered = false;
+  let lastTrigger = null;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   async function loadJapaneseData() {
     try {
@@ -25,7 +26,6 @@
     }
   }
 
-  // --- 1. Render Bunkasai Auto-Slider ---
   function renderBunkasaiSlider() {
     const track = document.getElementById('bunkasai-slides-track');
     const dotsContainer = document.getElementById('bunkasai-dots');
@@ -38,12 +38,10 @@
       <div class="bunkasai-slide" data-slide-index="${index}">
         <div class="bunkasai-slide-img-box" role="button" tabindex="0" aria-label="Enlarge photo: ${escapeHtml(item.title)}">
           <span class="bunkasai-slide-badge">${escapeHtml(item.category)}</span>
-          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt || item.title)}" loading="${index === 0 ? 'eager' : 'lazy'}" />
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt || item.title)}" width="1280" height="800" loading="${index === 0 ? 'eager' : 'lazy'}">
         </div>
         <div class="bunkasai-slide-info">
-          <h4 class="bunkasai-slide-title">
-            <span>${escapeHtml(item.title)}</span>
-          </h4>
+          <h3 class="bunkasai-slide-title">${escapeHtml(item.title)}</h3>
           <p class="bunkasai-slide-desc">${escapeHtml(item.description || item.alt)}</p>
         </div>
       </div>
@@ -51,14 +49,13 @@
 
     if (dotsContainer) {
       dotsContainer.innerHTML = items.map((item, index) => `
-        <button type="button" class="bunkasai-dot ${index === 0 ? 'active' : ''}" data-target-slide="${index}" aria-label="Go to slide ${index + 1}: ${escapeHtml(item.title)}"></button>
+        <button type="button" class="bunkasai-dot ${index === 0 ? 'active' : ''}" data-target-slide="${index}" aria-label="Go to slide ${index + 1}: ${escapeHtml(item.title)}" role="tab" aria-selected="${index === 0}"></button>
       `).join('');
     }
 
     updateSliderUI();
   }
 
-  // --- 2. Bunkasai Slider Logic & Controls ---
   function initBunkasaiSliderControls() {
     const wrapper = document.getElementById('bunkasai-slider');
     const prevBtn = document.getElementById('bunkasai-prev-btn');
@@ -101,14 +98,13 @@
       });
     }
 
-    // Click on slide image opens lightbox
     if (track) {
       track.addEventListener('click', (e) => {
         const imgBox = e.target.closest('.bunkasai-slide-img-box');
         if (!imgBox) return;
         const slide = imgBox.closest('.bunkasai-slide');
         const idx = slide ? parseInt(slide.getAttribute('data-slide-index'), 10) : currentSlideIndex;
-        openLightbox(idx);
+        openLightbox(idx, imgBox);
       });
 
       track.addEventListener('keydown', (e) => {
@@ -118,13 +114,12 @@
             e.preventDefault();
             const slide = imgBox.closest('.bunkasai-slide');
             const idx = slide ? parseInt(slide.getAttribute('data-slide-index'), 10) : currentSlideIndex;
-            openLightbox(idx);
+            openLightbox(idx, imgBox);
           }
         }
       });
     }
 
-    // Pause on hover or focus
     wrapper.addEventListener('mouseenter', () => {
       isHovered = true;
       stopAutoSlide();
@@ -142,31 +137,19 @@
       startAutoSlide();
     });
 
-    // Touch swipe support
     let touchStartX = 0;
-    let touchEndX = 0;
     wrapper.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
 
     wrapper.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    }, { passive: true });
-
-    function handleSwipe() {
-      const diff = touchEndX - touchStartX;
+      const diff = e.changedTouches[0].screenX - touchStartX;
       if (Math.abs(diff) > 40) {
-        if (diff < 0) {
-          goToSlide(currentSlideIndex + 1);
-        } else {
-          goToSlide(currentSlideIndex - 1);
-        }
+        goToSlide(diff < 0 ? currentSlideIndex + 1 : currentSlideIndex - 1);
         resetAutoSlide();
       }
-    }
+    }, { passive: true });
 
-    // Keyboard navigation when wrapper is focused or active
     wrapper.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
         goToSlide(currentSlideIndex - 1);
@@ -178,6 +161,13 @@
     });
 
     startAutoSlide();
+    reducedMotion.addEventListener('change', (e) => {
+      if (e.matches) {
+        stopAutoSlide();
+      } else if (!isHovered) {
+        startAutoSlide();
+      }
+    });
   }
 
   function updateSliderUI() {
@@ -201,12 +191,13 @@
 
   function startAutoSlide() {
     stopAutoSlide();
+    if (reducedMotion.matches) return;
     autoSlideTimer = setInterval(() => {
       if (!isHovered && japaneseData && japaneseData.gallery) {
         currentSlideIndex = (currentSlideIndex + 1) % japaneseData.gallery.length;
         updateSliderUI();
       }
-    }, 3500);
+    }, 4000);
   }
 
   function stopAutoSlide() {
@@ -223,7 +214,6 @@
     }
   }
 
-  // --- 3. Lightbox Modal Interactions ---
   function initLightbox() {
     const backdrop = document.getElementById('jp-lightbox');
     const closeBtn = document.getElementById('jp-lightbox-close');
@@ -244,14 +234,16 @@
     });
   }
 
-  function openLightbox(index) {
+  function openLightbox(index, trigger) {
     if (!japaneseData || !japaneseData.gallery || !japaneseData.gallery[index]) return;
     const item = japaneseData.gallery[index];
+    lastTrigger = trigger || null;
 
     const backdrop = document.getElementById('jp-lightbox');
     const imgElem = document.getElementById('jp-lightbox-img');
     const titleElem = document.getElementById('jp-lightbox-title');
     const descElem = document.getElementById('jp-lightbox-desc');
+    const closeBtn = document.getElementById('jp-lightbox-close');
 
     if (imgElem) {
       imgElem.src = item.image;
@@ -262,7 +254,9 @@
 
     if (backdrop) {
       backdrop.classList.add('active');
+      backdrop.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
     }
   }
 
@@ -270,7 +264,9 @@
     const backdrop = document.getElementById('jp-lightbox');
     if (backdrop) {
       backdrop.classList.remove('active');
+      backdrop.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (lastTrigger) lastTrigger.focus();
     }
   }
 

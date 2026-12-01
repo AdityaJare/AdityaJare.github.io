@@ -1,34 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About | Er. Aditya Jare - AI/ML &amp; Data Science Developer</title>
-  <meta name="description"
-    content="Professional bio, education, and technical trajectory of Er. Aditya Jare, B.E. graduate in AIML actively exploring ML, NLP, GenAI, RAG, and Computer Vision across all AI-related fields.">
-  <meta property="og:image" content="assets/images/photo_AJ.jpeg">
-  <meta name="twitter:image" content="assets/images/photo_AJ.jpeg">
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="css/style.css">
-</head>
+  <title>About | Er. Aditya Jare — AI/ML &amp; Data Science Developer</title>
+  <meta name="description" content="Professional bio, education, research publication, and technical trajectory of Er. Aditya Jare, B.E. graduate in AIML actively exploring ML, NLP, GenAI, RAG, and Computer Vision across all AI-related fields.">
+  <meta name="author" content="Er. Aditya Jare">
+  <link rel="canonical" href="https://adityajare.github.io/about.html">
 
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://adityajare.github.io/about.html">
+  <meta property="og:title" content="About | Er. Aditya Jare — AI/ML &amp; Data Science Developer">
+  <meta property="og:description" content="Education, AI disciplines, published research (IJIRT), and technical skills of Er. Aditya Jare.">
+  <meta property="og:image" content="https://adityajare.github.io/assets/images/aditya-profile.webp">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About | Er. Aditya Jare">
+  <meta name="twitter:description" content="Education, AI disciplines, published research, and skills of Er. Aditya Jare.">
+  <meta name="twitter:image" content="https://adityajare.github.io/assets/images/aditya-profile.webp">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&display=swap">
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('aj_theme_preference');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'light' || (!saved && !prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
 <body>
-  <!-- Header / Navigation -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <header class="site-header" id="site-header">
-    <div class="container nav-container">
-      <a href="index.html" class="brand-link" aria-label="Aditya Jare Home">
-        <div class="brand-logo-badge">AJ</div>
-        <div class="brand-title">
-          <span class="brand-name">Er. Aditya Jare</span>
-          <span class="brand-subtitle">AI/ML &amp; Data Science</span>
-        </div>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="Aditya Jare — Home">
+        <span class="brand__mark" aria-hidden="true">AJ</span>
+        <span class="brand__meta">
+          <span class="brand__name">Er. Aditya Jare</span>
+          <span class="brand__role">AI/ML &amp; Data Science</span>
+        </span>
       </a>
 
-      <nav aria-label="Main Navigation">
+      <nav aria-label="Main navigation">
         <ul class="nav-menu" id="nav-menu">
           <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="about.html" class="nav-link active">About</a></li>
+          <li><a href="about.html" class="nav-link active" aria-current="page">About</a></li>
           <li><a href="projects.html" class="nav-link">Projects</a></li>
           <li><a href="certificates.html" class="nav-link">Certificates</a></li>
           <li><a href="japanese.html" class="nav-link">My Japanese</a></li>
@@ -37,21 +70,17 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle theme mode"
-          title="Toggle theme mode">
-          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-            stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Switch theme" title="Switch theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
-          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-            stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>
         </button>
-        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu"
-          aria-expanded="false" aria-controls="nav-menu">
+
+        <button type="button" class="icon-btn hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -61,45 +90,30 @@
   </header>
   <div class="nav-backdrop" id="nav-backdrop"></div>
 
-  <!-- Main Content -->
-  <main class="main-content">
+  <main class="main-content" id="main-content">
     <div class="container">
-
-      <!-- Page Header -->
-      <section class="section" style="padding-top: 1rem; padding-bottom: 2.5rem;">
-        <div class="section-header" style="text-align: left; margin: 0 0 2.5rem;">
-          <span class="section-eyebrow">Professional Profile</span>
-          <h1 class="section-title">About Aditya Jare</h1>
-          <p class="section-description">
-            B.E. graduate in AIML engineering data-centric pipelines and intelligent systems. Actively
-            building solutions across Machine Learning, Natural Language Processing (NLP), GenAI, RAG, and
-            Computer Vision—passionate across all AI-related fields.
+      <section class="page-section" aria-labelledby="about-page-heading">
+        <div class="page-header">
+          <span class="section__eyebrow">Professional Profile</span>
+          <h1 id="about-page-heading">About Aditya Jare</h1>
+          <p class="section__lead">
+            B.E. graduate in AIML engineering data-centric pipelines and intelligent systems. Actively building solutions across Machine Learning, Natural Language Processing (NLP), GenAI, RAG, and Computer Vision—passionate across all AI-related fields.
           </p>
         </div>
 
-        <!-- Bio & Profile Image Grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; margin-bottom: 3.5rem; align-items: center;">
-          <div class="card" style="padding: 2.5rem;">
-            <h2 style="font-size: 1.5rem; margin-bottom: 1.25rem; color: var(--accent-cyan);">Professional Biography
-            </h2>
-            <p style="font-size: 1.05rem; line-height: 1.8;">
-              I am a B.E. graduate in Artificial Intelligence and Machine Learning (AIML) passionate about turning
-              theoretical machine learning and deep learning algorithms into robust, deployed applications. My engineering philosophy
-              revolves around empirical validation: auditing for insidious data leakage, addressing severe real-world
-              class imbalances, and rigorously benchmarking traditional ensembles against deep neural networks.
+        <!-- Bio & Portrait -->
+        <div class="bio-layout">
+          <article class="panel">
+            <h2 class="panel__title">Professional Biography</h2>
+            <p>
+              I am a B.E. graduate in Artificial Intelligence and Machine Learning (AIML) passionate about turning theoretical machine learning and deep learning algorithms into robust, deployed applications. My engineering philosophy revolves around empirical validation: auditing for insidious data leakage, addressing severe real-world class imbalances, and rigorously benchmarking traditional ensembles against deep neural networks.
             </p>
-            <p style="font-size: 1.05rem; line-height: 1.8;">
-              My development journey spans classical Machine Learning, Deep Neural Networks, Natural Language
-              Processing (NLP), Generative AI (GenAI), and Retrieval-Augmented Generation (RAG). Rather than confining
-              myself to a single niche, I am enthusiastic about <strong>all AI-related fields</strong>—from fine-tuning
-              transformers (DistilBERT) and engineering institutional-grade RAG copilots to deploying neural computer vision
-              classifiers. Alongside my technical pursuits, I am dedicated to my <strong>Japanese language
-                journey</strong> (targeting JLPT N3) to engage with international technology ecosystems.
+            <p>
+              My development journey spans classical Machine Learning, Deep Neural Networks, Natural Language Processing (NLP), Generative AI (GenAI), and Retrieval-Augmented Generation (RAG). Rather than confining myself to a single niche, I am enthusiastic about <strong>all AI-related fields</strong>—from fine-tuning transformers (DistilBERT) and engineering institutional-grade RAG copilots to deploying neural computer vision classifiers. Alongside my technical pursuits, I am dedicated to my <strong>Japanese language journey</strong> (targeting JLPT N3) to engage with international technology ecosystems.
             </p>
-            <div style="margin-top: 1.5rem;">
-              <a href="assets/Aditya_Jare_Resume_latest_portfolio.pdf" target="_blank" rel="noopener noreferrer"
-                class="btn btn-primary" title="Download official PDF resume">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <div class="bio-actions">
+              <a href="assets/Aditya_Jare_Resume_latest_portfolio.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--primary" title="Download official PDF resume">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
@@ -107,165 +121,124 @@
                 Download Resume
               </a>
             </div>
-          </div>
+          </article>
 
-          <!-- Profile Photo Card -->
-          <div class="hero-avatar-wrapper" style="margin: 0 auto;">
-            <div class="hero-avatar-frame" style="max-width: 340px;">
-              <img src="assets/images/photo_AJ.jpeg" alt="Profile photo of Er. Aditya Jare" class="hero-avatar-img"
-                width="340" height="340" />
-              <div class="hero-cv-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)"
-                  stroke-width="2">
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
-                  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-                  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-                  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-                </svg>
-                <span>Er. Aditya Jare | AI &amp; Data Science</span>
-              </div>
+          <figure class="hero__portrait-wrap">
+            <div class="hero__portrait">
+              <img src="assets/images/aditya-profile.webp" alt="Profile photo of Er. Aditya Jare" width="576" height="576">
             </div>
-          </div>
+            <figcaption class="hero__caption">Er. Aditya Jare &middot; AI &amp; Data Science</figcaption>
+          </figure>
         </div>
 
-        <!-- Core AI Domains & Research Focus -->
-        <div class="card"
-          style="background: var(--gradient-card); border: 1.5px solid var(--accent-indigo); padding: 2.5rem; margin-bottom: 3.5rem;">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap;">
-            <span class="badge badge-progress" style="font-size: 0.85rem; padding: 0.35rem 0.8rem;">Technical Breadth &amp; Depth</span>
-            <span class="badge badge-tag text-mono">Focus: Full-Spectrum Applied AI</span>
+        <!-- Core AI Disciplines -->
+        <section class="panel panel-block reveal" aria-labelledby="ai-focus-heading">
+          <div class="timeline-entry__badges">
+            <span class="badge badge--progress">Technical Breadth &amp; Depth</span>
+            <span class="badge badge--tag">Focus: Full-Spectrum Applied AI</span>
           </div>
-          <h2 style="font-size: 1.7rem; margin-bottom: 1rem;">Applied AI Focus: NLP, RAG, Machine Learning &amp; Computer Vision</h2>
-          <p style="font-size: 1.05rem; line-height: 1.75; color: var(--text-primary); margin-bottom: 1.5rem;">
+          <h2 id="ai-focus-heading">Applied AI Focus: NLP, RAG, Machine Learning &amp; Computer Vision</h2>
+          <p class="section__lead">
             As a B.E. graduate in AI &amp; ML, I am deeply interested in <strong>all AI-related fields</strong>. Rather than confining myself to a single niche, I build systems across Natural Language Processing, Retrieval-Augmented Generation, classical Machine Learning, and Computer Vision—engineering robust architectures that solve authentic real-world problems.
           </p>
 
-          <h3 style="font-size: 1.2rem; color: var(--accent-cyan); margin-bottom: 1rem;">Core AI Disciplines Under Active Focus:</h3>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;">
-            <div
-              style="background: var(--bg-card); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
-              <h4 style="color: var(--text-primary); margin-bottom: 0.4rem;">1. Natural Language Processing (NLP)</h4>
-              <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">Transformer architectures (DistilBERT, BERT), fine-tuning on GPU, sequence classification, intent detection, tokenization, and Hugging Face Hub deployments.</p>
+          <h3 class="panel__title panel__subtitle">Core AI Disciplines Under Active Focus</h3>
+          <div class="domains-grid">
+            <div class="domain-item">
+              <h4>1. Natural Language Processing (NLP)</h4>
+              <p>Transformer architectures (DistilBERT, BERT), fine-tuning on GPU, sequence classification, intent detection, tokenization, and Hugging Face Hub deployments.</p>
             </div>
-            <div
-              style="background: var(--bg-card); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
-              <h4 style="color: var(--text-primary); margin-bottom: 0.4rem;">2. Generative AI &amp; RAG Pipelines</h4>
-              <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">Retrieval-Augmented Generation with vector databases (Pinecone, ChromaDB), cross-encoder rerankers (BGE), semantic search, and hallucination guardrails.</p>
+            <div class="domain-item">
+              <h4>2. Generative AI &amp; RAG Pipelines</h4>
+              <p>Retrieval-Augmented Generation with vector databases (Pinecone, ChromaDB), cross-encoder rerankers (BGE), semantic search, and hallucination guardrails.</p>
             </div>
-            <div
-              style="background: var(--bg-card); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
-              <h4 style="color: var(--text-primary); margin-bottom: 0.4rem;">3. Computer Vision &amp; Deep Learning</h4>
-              <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">Convolutional networks (CNN), transfer learning (MobileNetV2, VGG16), multi-head graphs, object detection, and medical / agricultural imagery processing.</p>
+            <div class="domain-item">
+              <h4>3. Computer Vision &amp; Deep Learning</h4>
+              <p>Convolutional networks (CNN), transfer learning (MobileNetV2, VGG16), multi-head graphs, object detection, and medical / agricultural imagery processing.</p>
             </div>
-            <div
-              style="background: var(--bg-card); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
-              <h4 style="color: var(--text-primary); margin-bottom: 0.4rem;">4. Machine Learning &amp; Deployment</h4>
-              <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">Gradient boosting (XGBoost), tree ensembles, class imbalance mitigation, data leakage audits, Streamlit Cloud, FastAPI microservices, and Docker.</p>
+            <div class="domain-item">
+              <h4>4. Machine Learning &amp; Deployment</h4>
+              <p>Gradient boosting (XGBoost), tree ensembles, class imbalance mitigation, data leakage audits, Streamlit Cloud, FastAPI microservices, and Docker.</p>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Education Section -->
-        <div class="card" style="margin-bottom: 3.5rem;">
-          <h3 style="font-size: 1.3rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.6rem;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)"
-              stroke-width="2">
+        <!-- Education -->
+        <section class="panel panel-block reveal" aria-labelledby="education-heading">
+          <h2 id="education-heading" class="panel__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
               <path d="M6 12v5c3 3 9 3 12 0v-5" />
             </svg>
             Education
-          </h3>
-          <div style="border-left: 2px solid var(--accent-cyan); padding-left: 1.25rem; margin-left: 0.5rem;">
-            <span class="badge badge-tag" style="margin-bottom: 0.4rem;">Completed Degree</span>
-            <h4 style="margin-bottom: 0.25rem;">Bachelor of Engineering (B.E.) in Artificial Intelligence &amp;
-              Machine Learning (AIML)</h4>
-            <p style="font-size: 0.9rem; color: var(--text-accent); margin-bottom: 0.4rem;">P.E.S. Modern College of
-              Engineering, Pune</p>
-            <p style="font-size: 0.82rem; color: var(--text-muted); font-family: var(--font-mono);">2022 - 2026</p>
-            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.6rem;">
-              Relevant Coursework: Machine Learning, Deep Learning, Digital Image Processing, Natural Language
-              Processing, Artificial Neural Networks, Data Structures &amp; Algorithms, Linear Algebra, Probability
-              &amp; Statistics.
+          </h2>
+          <div class="timeline-entry">
+            <div class="timeline-entry__badges">
+              <span class="badge badge--tag">Completed Degree</span>
+            </div>
+            <h3>Bachelor of Engineering (B.E.) in Artificial Intelligence &amp; Machine Learning (AIML)</h3>
+            <p class="timeline-entry__org">P.E.S. Modern College of Engineering, Pune</p>
+            <p class="timeline-entry__meta">2022 - 2026</p>
+            <p>
+              Relevant Coursework: Machine Learning, Deep Learning, Digital Image Processing, Natural Language Processing, Artificial Neural Networks, Data Structures &amp; Algorithms, Linear Algebra, Probability &amp; Statistics.
             </p>
           </div>
-        </div>
+        </section>
 
-        <!-- Technical & Soft Skills -->
-        <div class="card" style="padding: 2.25rem; margin-bottom: 3.5rem;">
-          <h3 style="font-size: 1.35rem; margin-bottom: 1.5rem;">Skills &amp; Engineering Disciplines</h3>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+        <!-- Skills & Engineering Disciplines -->
+        <section class="panel panel-block reveal" aria-labelledby="disciplines-heading">
+          <h2 id="disciplines-heading" class="panel__title">Skills &amp; Engineering Disciplines</h2>
+          <div class="grid-2">
             <div>
-              <h4 style="color: var(--accent-cyan); margin-bottom: 0.75rem;">Technical Focus</h4>
-              <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.92rem;">
-                <li><strong>Machine Learning:</strong> Supervised learning, tree ensembles (XGBoost, Random Forest),
-                  hyperparameter search.</li>
-                <li><strong>Deep Learning:</strong> Multi-layer perceptrons (ANN), Convolutional networks (CNN),
-                  Transfer learning (VGG16, MobileNetV2), Functional API multi-head graphs.</li>
-                <li><strong>Data Integrity:</strong> Class imbalance mitigation, leakage prevention, training-only
-                  transformations, metric calibration.</li>
-                <li><strong>Deployment:</strong> Streamlit Cloud, Joblib model serialization, Git/GitHub version
-                  management.</li>
+              <h3 class="panel__title">Technical Focus</h3>
+              <ul class="plain-list">
+                <li><strong>Machine Learning:</strong> Supervised learning, tree ensembles (XGBoost, Random Forest), hyperparameter search.</li>
+                <li><strong>Deep Learning:</strong> Multi-layer perceptrons (ANN), Convolutional networks (CNN), Transfer learning (VGG16, MobileNetV2), Functional API multi-head graphs.</li>
+                <li><strong>Data Integrity:</strong> Class imbalance mitigation, leakage prevention, training-only transformations, metric calibration.</li>
+                <li><strong>Deployment:</strong> Streamlit Cloud, Joblib model serialization, Git/GitHub version management.</li>
               </ul>
             </div>
             <div>
-              <h4 style="color: var(--accent-indigo); margin-bottom: 0.75rem;">Professional &amp; Soft Skills</h4>
-              <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.92rem;">
-                <li><strong>Analytical Rigor:</strong> Diagnosing root causes for validation plateau anomalies and
-                  label-index discrepancies.</li>
-                <li><strong>Research Communication:</strong> Documenting architectural ablation studies, metric
-                  trade-offs, and dataset constraints clearly.</li>
-                <li><strong>Cross-Cultural Fluency:</strong> Practicing Japanese language study (JLPT N3 candidate) for
-                  global academic discourse.</li>
-                <li><strong>Continuous Kaizen:</strong> Iterative improvement habits in code quality, algorithm
-                  benchmarking, and reproducibility.</li>
+              <h3 class="panel__title">Professional &amp; Soft Skills</h3>
+              <ul class="plain-list">
+                <li><strong>Analytical Rigor:</strong> Diagnosing root causes for validation plateau anomalies and label-index discrepancies.</li>
+                <li><strong>Research Communication:</strong> Documenting architectural ablation studies, metric trade-offs, and dataset constraints clearly.</li>
+                <li><strong>Cross-Cultural Fluency:</strong> Practicing Japanese language study (JLPT N3 candidate) for global academic discourse.</li>
+                <li><strong>Continuous Kaizen:</strong> Iterative improvement habits in code quality, algorithm benchmarking, and reproducibility.</li>
               </ul>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Achievements & Interests -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
-          <div class="card">
-            <h3
-              style="font-size: 1.25rem; margin-bottom: 1.25rem; color: var(--accent-amber); display: flex; align-items: center; gap: 0.6rem;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <!-- Publications & Interests -->
+        <div class="grid-2 panel-block reveal">
+          <section class="panel" aria-labelledby="publications-heading">
+            <h2 id="publications-heading" class="panel__title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
               </svg>
               Research &amp; Publications
-            </h3>
-            <div style="border-left: 2px solid var(--accent-amber); padding-left: 1.25rem; margin-left: 0.5rem;">
-              <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.5rem;">
-                <span class="badge badge-tag"
-                  style="color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.35);">Published Research
-                  Paper</span>
-                <span class="badge badge-tag text-mono" style="font-size: 0.75rem;">ISSN: 2349-6002</span>
+            </h2>
+            <div class="timeline-entry timeline-entry--amber">
+              <div class="timeline-entry__badges">
+                <span class="badge badge--progress">Published Research Paper</span>
+                <span class="badge badge--tag">ISSN: 2349-6002</span>
               </div>
-              <h4 style="margin-bottom: 0.35rem; font-size: 1.05rem; line-height: 1.45;">
-                JURI AI: AI System for Legal Assistance and Lawyer Appointment Management
-              </h4>
-              <p style="font-size: 0.88rem; color: var(--text-accent); margin-bottom: 0.35rem;">
-                International Journal of Innovative Research in Technology (IJIRT)
-              </p>
-              <p
-                style="font-size: 0.82rem; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 0.75rem;">
-                Volume 13, Issue 1 | June 2026 | Authors: S. Tikole, A. Jare, R. Margale, F. Mistry
-              </p>
-              <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                <a href="https://ijirt.org/article?manuscript=205171" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 0.4rem;">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <h3>JURI AI: AI System for Legal Assistance and Lawyer Appointment Management</h3>
+              <p class="timeline-entry__org">International Journal of Innovative Research in Technology (IJIRT)</p>
+              <p class="timeline-entry__meta">Volume 13, Issue 1 | June 2026 | Authors: S. Tikole, A. Jare, R. Margale, F. Mistry</p>
+              <div class="timeline-entry__actions">
+                <a href="https://ijirt.org/article?manuscript=205171" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                     <polyline points="15 3 21 3 21 9" />
                     <line x1="10" y1="14" x2="21" y2="3" />
                   </svg>
                   View Paper (IJIRT)
                 </a>
-                <a href="https://ijirt.org/publishedpaper/IJIRT205171_PAPER.pdf" target="_blank"
-                  rel="noopener noreferrer" class="btn btn-secondary btn-sm"
-                  style="display: inline-flex; align-items: center; gap: 0.4rem;">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <a href="https://ijirt.org/publishedpaper/IJIRT205171_PAPER.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
@@ -274,104 +247,87 @@
                 </a>
               </div>
             </div>
-          </div>
+          </section>
 
-          <div class="card">
-            <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-cyan);">Interests &amp; Pursuits
-            </h3>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem;">
-              <li style="display: flex; gap: 0.6rem;">
-                <span style="color: var(--accent-cyan);">•</span>
-                <span><strong>Applied AI, NLP &amp; Deep Learning:</strong> Exploring LLM pipelines, RAG systems, language understanding, and vision architectures.</span>
-              </li>
-              <li style="display: flex; gap: 0.6rem;">
-                <span style="color: var(--accent-cyan);">•</span>
-                <span><strong>Japanese Language &amp; Culture:</strong> Kanji calligraphy, seeing Japanese culture, and
-                  targeting JLPT N3.</span>
-              </li>
-              <li style="display: flex; gap: 0.6rem;">
-                <span style="color: var(--accent-cyan);">•</span>
-                <span><strong>other interests: </strong>Horse Riding, understanding New Tech working</span>
-              </li>
+          <section class="panel" aria-labelledby="interests-heading">
+            <h2 id="interests-heading" class="panel__title">Interests &amp; Pursuits</h2>
+            <ul class="bullet-list">
+              <li><span><strong>Applied AI, NLP &amp; Deep Learning:</strong> Exploring LLM pipelines, RAG systems, language understanding, and vision architectures.</span></li>
+              <li><span><strong>Japanese Language &amp; Culture:</strong> Kanji calligraphy, seeing Japanese culture, and targeting JLPT N3.</span></li>
+              <li><span><strong>Other interests:</strong> Horse Riding, understanding New Tech working.</span></li>
             </ul>
-          </div>
+          </section>
         </div>
-
       </section>
-
     </div>
   </main>
 
-  <!-- Global Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="site-footer">
     <div class="container">
-      <div class="footer-top">
+      <div class="footer-grid">
         <div>
-          <div class="brand-link" style="margin-bottom: 0.5rem;">
-            <div class="brand-logo-badge">AJ</div>
-            <span class="brand-name">Er. Aditya Jare</span>
-          </div>
-          <p class="footer-brand-desc">
-            AI/ML Developer &amp; B.E. graduate in AIML, building solutions across ML, Deep Learning, NLP, GenAI,
-            RAG, and Computer Vision. Currently on my Japanese language journey (JLPT N3).
+          <a href="index.html" class="brand">
+            <span class="brand__mark" aria-hidden="true">AJ</span>
+            <span class="brand__name">Er. Aditya Jare</span>
+          </a>
+          <p class="footer-bio">
+            AI/ML Developer &amp; B.E. graduate in AIML, building solutions across ML, Deep Learning, NLP, GenAI, RAG, and Computer Vision. Currently on my Japanese language journey (JLPT N3).
           </p>
         </div>
 
         <div>
-          <h4 class="footer-nav-title">Navigation</h4>
-          <ul class="footer-links-list">
-            <li><a href="index.html" class="footer-link">Home</a></li>
-            <li><a href="about.html" class="footer-link">About Aditya</a></li>
-            <li><a href="projects.html" class="footer-link">Projects &amp; Models</a></li>
-            <li><a href="certificates.html" class="footer-link">Certificates</a></li>
-            <li><a href="japanese.html" class="footer-link">My Japanese (JLPT N3)</a></li>
-            <li><a href="contact.html" class="footer-link">Contact</a></li>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Aditya</a></li>
+            <li><a href="projects.html">Projects &amp; Models</a></li>
+            <li><a href="certificates.html">Certificates</a></li>
+            <li><a href="japanese.html">My Japanese (JLPT N3)</a></li>
+            <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-nav-title">Connect &amp; Socials</h4>
+          <h2 class="footer-heading">Connect &amp; Socials</h2>
           <div class="footer-socials">
-            <a href="https://github.com/AdityaJare" target="_blank" rel="noopener noreferrer" class="footer-social-btn"
-              aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-              </svg></a>
-            <a href="https://www.linkedin.com/in/aditya-jare-73b071218/" target="_blank" rel="noopener noreferrer"
-              class="footer-social-btn" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24"
-                fill="currentColor">
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg></a>
-
-            <a href="https://wa.me/919579635665" target="_blank" rel="noopener noreferrer" class="footer-social-btn"
-              aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-              </svg></a>
-            <a href="mailto:adityajare2004@gmail.com" class="footer-social-btn" aria-label="Gmail"><svg width="20"
-                height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
-              </svg></a>
+            <a href="https://github.com/AdityaJare" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/aditya-jare-73b071218/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/919579635665" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+              </svg>
+            </a>
+            <a href="mailto:adityajare2004@gmail.com" class="footer-social-btn" aria-label="Gmail">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; <span id="footer-year">2026</span> Er. Aditya Jare. All rights reserved.</div>
-        <div>Last updated: <span id="footer-last-updated" class="text-mono">October 2026</span></div>
+        <span>&copy; <span id="footer-year">2026</span> Er. Aditya Jare. All rights reserved.</span>
+        <span class="text-mono">Last updated: December 2026</span>
       </div>
     </div>
   </footer>
 
-  <button type="button" class="back-to-top-btn" id="back-to-top-btn" aria-label="Back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+  <button type="button" class="back-to-top-btn" id="back-to-top-btn" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="18 15 12 9 6 15" />
     </svg>
   </button>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
-
 </html>
